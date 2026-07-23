@@ -33,7 +33,7 @@ const Layout = ({ children, mainStyle }) => {
   return (
     <div className={`layout ${isHomePage ? 'layout--homepage' : ''}`}>
       <MainHeader isHomePage={isHomePage}/>
-      <main className={`${!isHomePage ? 'pt-24' : ''}`} style={computedMainStyle}>
+      <main className={`pb-28 lg:pb-0 ${!isHomePage ? 'pt-24' : ''}`} style={computedMainStyle}>
         {children}
       </main>
       <MainFooter/>

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { ArrowRight, Settings2, Wrench, Network } from 'lucide-react';
 import { StaticImage } from 'gatsby-plugin-image';
 import Typography from './Typography/typography';
+import useCountUp from '@/hooks/useCountUp';
 
 const stats = [
   {
@@ -20,6 +21,16 @@ const stats = [
     label: 'Specjalistów w zespole',
   },
 ];
+
+const StatValue = ({ value, className }) => {
+  const { ref, displayValue } = useCountUp(value);
+
+  return (
+    <span ref={ref} className={className}>
+      {displayValue}
+    </span>
+  );
+};
 
 const AboutUs = () => {
   return (
@@ -83,7 +94,7 @@ const AboutUs = () => {
                     variant="h4"
                     className="mb-1 text-[44px] font-extrabold leading-none text-[var(--color-primary-text)]"
                   >
-                    {value}
+                    <StatValue value={value} />
                   </Typography>
                   <Typography
                     variant="text"

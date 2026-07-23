@@ -21,6 +21,7 @@ These rules apply to future AI-assisted changes in this project.
 - Use the shared `Typography` component for text content whenever practical.
 - Do not replace semantic text blocks with raw HTML elements if `Typography` already fits the case.
 - If a heading should react to design tokens like `--font-h1`, use the matching `Typography` variant instead of overriding it with unrelated local sizing.
+- Prefer responsive typography tokens in `src/styles/variables.css` as the first place to handle mobile-vs-desktop font scaling. Do not scatter the same responsive font adjustment across multiple components when a shared `--font-*` token can own it.
 
 ## Components
 

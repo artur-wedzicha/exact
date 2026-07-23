@@ -11,7 +11,6 @@ import Container from '@/components/container/container';
 import RealizationsStats from '@/components/realizations-stats';
 import RealizationsContact from '@/components/realizations-contact';
 import realizationsPageImage from '@/images/realizations_page.jpg';
-import contactImage from '@/images/contact.png';
 
 export default function OfferPage() {
   return (
@@ -51,10 +50,7 @@ export default function OfferPage() {
           <GalleryGrid />
         </section>
 
-        <RealizationsContact
-          imageSrc={contactImage}
-          imageAlt="Koparka Exact podczas prac ziemnych"
-        />
+        <RealizationsContact />
       </Container>
     </Layout>
   );

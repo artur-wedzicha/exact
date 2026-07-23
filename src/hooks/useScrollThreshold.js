@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const useScrollThreshold = (threshold = 100) => {
   const [reached, setReached] = useState(false);

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { HardHat, ShieldCheck, Truck, Users } from 'lucide-react';
 import Typography from '../Typography/typography';
 import { Fragment } from 'react';
+import useCountUp from '@/hooks/useCountUp';
 
 const stats = [
   {
@@ -26,6 +27,12 @@ const stats = [
   },
 ];
 
+const StatValue = ({ value }) => {
+  const { ref, displayValue } = useCountUp(value);
+
+  return <span ref={ref}>{displayValue}</span>;
+};
+
 const SliderStats = () => {
   return (
     <div className="absolute bottom-0 right-0 h-32 w-auto rounded-[var(--border-radius)] rounded-bl-none rounded-br-none bg-white/90 backdrop-blur-sm xl:h-32">
@@ -42,7 +49,7 @@ const SliderStats = () => {
                   variant="h5"
                   className="mb-1 font-extrabold leading-none text-[var(--color-primary-text)]"
                 >
-                  {value}
+                  <StatValue value={value} />
                 </Typography>
 
                 <Typography

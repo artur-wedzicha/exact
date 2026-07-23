@@ -6,9 +6,9 @@ import Layout from '../components/layout/layout';
 import Seo from '../components/seo';
 import Container from '@/components/container/container';
 import Breadcrumbs from '@/components/breadcrumbs';
+import PageHeader from '@/components/pageheader';
 import RealizationsContact from '@/components/realizations-contact';
 import Map from '@/components/map';
-import contactImage from '@/images/contact.png';
 import contactPageImage from '@/images/contact_page.jpg';
 
 export default function OfferPage() {
@@ -35,10 +35,13 @@ export default function OfferPage() {
           />
         </div>
 
-        <RealizationsContact
-          imageSrc={contactImage}
-          imageAlt="Koparka Exact podczas prac ziemnych"
+        <PageHeader
+          title="Kontakt"
+          description="Skontaktuj się z Exact. Odpowiadamy na pytania, przygotowujemy wyceny i pomagamy zaplanować realizację prac ziemnych oraz transportu."
+          transparent
         />
+
+        <RealizationsContact formVariant="contact" />
       </Container>
 
       <Map />

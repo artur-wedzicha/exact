@@ -4,54 +4,88 @@ import './index.css';
 
 import Layout from '../components/layout/layout';
 import Seo from '../components/seo';
-import Typography from '../components/Typography/typography';
 import EquipmentSection from '@/components/sections/equipment/section-equipment';
-import SectionContact from '@/components/sections/contact/section-contact';
-import ContactForm from '@/components/form/form';
-import { StaticImage } from 'gatsby-plugin-image';
-import Grid from '@/components/grid/grid';
+import AboutServicesOverview from '@/components/about-services-overview';
+import Container from '@/components/container/container';
+import Breadcrumbs from '@/components/breadcrumbs';
+import PageHeader from '@/components/pageheader';
+import aboutPageImage from '@/images/onas.jpg';
+import ContactSection from '@/components/contact-section';
+import StatsCards from '@/components/stats-cards';
+import { ShieldCheck, Truck, Users, HardHat } from 'lucide-react';
+
+const aboutStats = [
+  {
+    icon: ShieldCheck,
+    value: '10+',
+    label: 'LAT DOŚWIADCZENIA',
+    description: 'Ponad dekada skutecznych realizacji dla klientów w Małopolsce.',
+  },
+  {
+    icon: Truck,
+    value: '250+',
+    label: 'ZREALIZOWANYCH PROJEKTÓW',
+    description: 'Z sukcesem zamknięte inwestycje ziemne i transportowe.',
+  },
+  {
+    icon: Users,
+    value: '20+',
+    label: 'SPECJALISTÓW W ZESPOLE',
+    description: 'Wykwalifikowana kadra gotowa do działania.',
+  },
+  {
+    icon: HardHat,
+    value: '100%',
+    label: 'BEZPIECZEŃSTWO',
+    description: 'Działamy zgodnie z najwyższymi standardami BHP.',
+  },
+];
 
 export default function AboutUsPage() {
   return (
-    <Layout>
+    <Layout
+      mainStyle={{
+        backgroundImage: `url(${aboutPageImage})`,
+        backgroundPosition: 'right top',
+        backgroundRepeat: 'no-repeat',
+      }}
+    >
       <Seo
-        title="Strona główna"
-        description="Witaj na mojej super stronie Gatsby!"
+        title="O firmie"
+        description="Poznaj Exact, nasze doświadczenie, zaplecze sprzętowe i zakres usług ziemnych oraz transportowych."
       />
 
-      <section className={'mb-32'}>
-        <header className="text-left mb-24">
-          <Typography variant={'h2'} className="mb-6">
-            O nas
-          </Typography>
-          <Typography variant="p" className="text-wrap text-left">
-            Oferujemy kompleksowe usługi ziemne i koparkowe dostosowane do
-            różnych potrzeb inwestycyjnych – od drobnych prac tprzydomowych po
-            większe roboty budowlane. Dysponujemy nowoczesnym sprzętem, w tym
-            dużą i małą koparką oraz ubijarką.
-          </Typography>
-        </header>
-        <Grid container spacing={20}>
-          <Grid item xs={12} md={8}>
-            <ContactForm />
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <StaticImage
-              src="../images/adrian.png"
-              alt="Logo Exact usługi koparką"
-              placeholder="none"
-              layout="constrained"
-              loading={'eager'}
-              formats={['auto', 'webp', 'png']}
-              priority={true}
-            />
-          </Grid>
-        </Grid>
-      </section>
+      <Container>
+        <div className="mt-24 pb-10">
+          <Breadcrumbs
+            items={[
+              { label: 'Strona główna', to: '/' },
+              { label: 'O firmie' },
+            ]}
+          />
+        </div>
 
-      <section className={'mb-32'}>
-        <EquipmentSection />
-      </section>
+        <PageHeader
+          title="O firmie"
+          description="Poznaj Exact, nasze doświadczenie, zaplecze sprzętowe i zakres usług ziemnych oraz transportowych."
+          transparent
+        />
+
+        <section className="mb-32 mt-12">
+          <StatsCards
+            items={aboutStats}
+            cardBackgroundClassName="bg-[var(--color-white)]"
+          />
+        </section>
+
+        <AboutServicesOverview />
+
+        <ContactSection />
+
+        <section className={'mb-32'}>
+          <EquipmentSection />
+        </section>
+      </Container>
     </Layout>
   );
 }

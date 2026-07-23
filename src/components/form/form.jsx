@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import {
   ArrowRight,
+  ChevronDown,
   HardHat,
   Mail,
   Phone,
@@ -13,7 +14,7 @@ import './form.css';
 import Button from '@/components/button/button';
 import Typography from '@/components/Typography/typography';
 
-const ContactForm = ({ variant = 'default' }) => {
+const ContactForm = ({ variant = 'default', showResponseInfo = true }) => {
   const {
     register,
     handleSubmit,
@@ -28,36 +29,41 @@ const ContactForm = ({ variant = 'default' }) => {
   };
 
   const isRealizationsVariant = variant === 'realizations';
+  const isContactVariant = variant === 'contact';
 
-  if (isRealizationsVariant) {
+  if (isRealizationsVariant || isContactVariant) {
     const fieldClassName =
-      'h-16 rounded-[var(--button-border-radius)] border border-[var(--color-form-border)] pl-14 pr-4 text-[15px] text-[var(--color-primary-text)] placeholder:text-[var(--color-muted-text)] focus:border-[var(--color-primary)] focus:outline-none';
+      'h-14 w-full appearance-none rounded-[var(--button-border-radius)] [border:1px_solid_var(--color-lines)] bg-[var(--color-white)] pl-14 pr-4 text-[16px] text-[var(--color-primary-text)] shadow-none [box-shadow:none] placeholder:text-[var(--color-muted-text)] focus:[border:1px_solid_var(--color-primary)] focus:outline-none focus:ring-0 focus:[box-shadow:none] md:h-16';
 
     return (
       <div>
-        <Typography
-          variant="text"
-          className="mb-4 text-[14px] font-extrabold uppercase leading-none text-[var(--color-primary)]"
-        >
-          Skontaktuj się z nami
-        </Typography>
+        {isRealizationsVariant && (
+          <>
+            <Typography
+              variant="text"
+              className="mb-4 text-[14px] font-extrabold uppercase leading-none text-[var(--color-primary)]"
+            >
+              Skontaktuj się z nami
+            </Typography>
 
-        <Typography
-          variant="h1"
-          className="mb-6 max-w-[620px] text-[52px] font-extrabold leading-[0.98] text-[var(--color-primary-text)] md:text-[72px]"
-        >
-          Masz projekt? Porozmawiajmy.
-        </Typography>
+            <Typography
+              variant="h1"
+              className="mb-6 max-w-[620px] text-[52px] font-extrabold leading-[0.98] text-[var(--color-primary-text)] md:text-[72px]"
+            >
+              Masz projekt? Porozmawiajmy.
+            </Typography>
 
-        <div className="mb-10 max-w-[520px]">
-          <Typography
-            variant="text"
-            className="text-[18px] leading-[1.65] text-[var(--color-primary-text)]"
-          >
-            Opowiedz nam o swojej inwestycji, a przygotujemy wycenę dopasowaną
-            do Twoich potrzeb.
-          </Typography>
-        </div>
+            <div className="mb-10 max-w-[520px]">
+              <Typography
+                variant="text"
+                className="text-[18px] leading-[1.65] text-[var(--color-primary-text)]"
+              >
+                Opowiedz nam o swojej inwestycji, a przygotujemy wycenę dopasowaną
+                do Twoich potrzeb.
+              </Typography>
+            </div>
+          </>
+        )}
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="grid gap-4 md:grid-cols-3">
@@ -148,6 +154,9 @@ const ContactForm = ({ variant = 'default' }) => {
               <div className="pointer-events-none absolute inset-y-0 left-5 flex items-center text-[var(--color-muted-text)]">
                 <HardHat size={20} strokeWidth={1.9} />
               </div>
+              <div className="pointer-events-none absolute inset-y-0 right-5 flex items-center text-[var(--color-primary-text)]">
+                <ChevronDown size={18} strokeWidth={1.8} />
+              </div>
               <select
                 id="subject"
                 aria-label="Rodzaj usługi"
@@ -181,7 +190,7 @@ const ContactForm = ({ variant = 'default' }) => {
                 rows={4}
                 aria-label="Treść wiadomości"
                 placeholder="Napisz o swoim projekcie"
-                className="min-h-[140px] w-full rounded-[var(--button-border-radius)] border border-[var(--color-form-border)] bg-[var(--color-white)] pl-14 pr-4 pt-5 text-[15px] text-[var(--color-primary-text)] placeholder:text-[var(--color-muted-text)] focus:border-[var(--color-primary)] focus:outline-none"
+                className="min-h-[92px] w-full appearance-none rounded-[var(--button-border-radius)] [border:1px_solid_var(--color-lines)] bg-[var(--color-white)] pl-14 pr-4 pt-5 text-[16px] text-[var(--color-primary-text)] shadow-none [box-shadow:none] placeholder:text-[var(--color-muted-text)] focus:[border:1px_solid_var(--color-primary)] focus:outline-none focus:ring-0 focus:[box-shadow:none] md:min-h-[92px]"
                 {...register('message')}
               />
             </div>
@@ -192,23 +201,25 @@ const ContactForm = ({ variant = 'default' }) => {
             )}
           </div>
 
-          <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <Button type="submit" className="min-w-0 gap-5 px-7">
+          <div className="mt-4 flex flex-col gap-5 md:mt-6 md:flex-row md:items-center md:justify-between">
+            <Button type="submit" className="min-w-0 gap-5 px-7 md:min-w-[256px] md:justify-between">
               <span>Wyślij zapytanie</span>
               <ArrowRight size={18} strokeWidth={2.2} />
             </Button>
 
-            <div className="flex items-center gap-3 text-[var(--color-muted-text)]">
-              <div className="flex size-10 items-center justify-center rounded-full border border-[var(--color-form-border)] text-[var(--color-primary)]">
-                <ShieldCheck size={18} strokeWidth={2} />
+            {showResponseInfo && (
+              <div className="flex items-center gap-3 text-[var(--color-muted-text)] md:justify-end">
+                <div className="flex size-10 items-center justify-center text-[var(--color-primary)]">
+                  <ShieldCheck size={18} strokeWidth={2} />
+                </div>
+                <Typography
+                  variant="text"
+                  className="text-[16px] leading-[1.4] text-[var(--color-muted-text)]"
+                >
+                  Odpowiadamy zazwyczaj w ciągu 24h
+                </Typography>
               </div>
-              <Typography
-                variant="text"
-                className="text-[15px] leading-[1.4] text-[var(--color-muted-text)]"
-              >
-                Odpowiadamy zazwyczaj w ciągu 24h
-              </Typography>
-            </div>
+            )}
           </div>
         </form>
       </div>
