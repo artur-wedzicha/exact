@@ -6,7 +6,6 @@ import Layout from '../components/layout/layout';
 import Seo from '../components/seo';
 import GalleryGrid from '@/components/gallery-grid/gallery-grid';
 import PageHeader from '@/components/pageheader';
-import Breadcrumbs from '@/components/breadcrumbs';
 import Container from '@/components/container/container';
 import RealizationsStats from '@/components/realizations-stats';
 import RealizationsContact from '@/components/realizations-contact';
@@ -27,14 +26,7 @@ export default function OfferPage() {
       />
 
       <Container>
-        <div className="mt-24 pb-10">
-          <Breadcrumbs
-            items={[
-              { label: 'Strona główna', to: '/' },
-              { label: 'Realizacje' },
-            ]}
-          />
-        </div>
+        <div className="mt-24 pb-10" />
 
         <PageHeader
           title="Realizacje"

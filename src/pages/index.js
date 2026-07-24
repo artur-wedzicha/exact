@@ -13,6 +13,7 @@ import Gallery from '@/components/gallery';
 import ContactBanner from '@/components/contact-banner';
 import Map from '@/components/map';
 import { services } from '@/constants/services';
+import RevealSection from '@/components/reveal-section';
 
 export default function HomePage() {
     return (
@@ -22,18 +23,32 @@ export default function HomePage() {
                 description="Witaj na mojej super stronie Gatsby!"
             />
             <Container>
-                <Slider/>
-                <AboutUs/>
+                <RevealSection delay={120} threshold={0.05}>
+                    <Slider/>
+                </RevealSection>
+                <RevealSection delay={320}>
+                    <AboutUs/>
+                </RevealSection>
             </Container>
 
-            <ContactBanner/>
-            <Services items={services}/>
+            <RevealSection>
+                <ContactBanner/>
+            </RevealSection>
+            <RevealSection delay={80}>
+                <Services items={services}/>
+            </RevealSection>
 
             <Container>
-                <Assortment/>
+                <RevealSection>
+                    <Assortment/>
+                </RevealSection>
             </Container>
-            <Gallery/>
-            <Map/>
+            <RevealSection>
+                <Gallery/>
+            </RevealSection>
+            <RevealSection>
+                <Map/>
+            </RevealSection>
         </Layout>
     );
 }

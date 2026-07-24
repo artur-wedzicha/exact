@@ -45,7 +45,7 @@ const StatCard = ({
 
 const StatsCards = ({
   items = [],
-  cardBackgroundClassName = 'bg-[var(--color-lines)]',
+  cardBackgroundClassName = 'bg-[var(--color-background)]',
 }) => {
   if (!items.length) {
     return null;

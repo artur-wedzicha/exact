@@ -54,19 +54,18 @@ const AboutServicesOverview = ({ image = null }) => {
 
               <Typography
                 variant="h2"
-                className="max-w-[320px] text-[var(--color-primary-text)]"
+                className="max-w-[480px] text-[var(--color-primary-text)]"
               >
                 Co możemy dla Ciebie zrobić?
               </Typography>
+              <Typography
+                  variant="text"
+                  className="max-w-[620px] self-start pt-1 text-[var(--color-secondary-text)]"
+              >
+                Świadczymy szeroki zakres usług ziemnych i transportowych,
+                dostosowanych do potrzeb każdej inwestycji.
+              </Typography>
             </div>
-
-            <Typography
-              variant="text"
-              className="max-w-[420px] self-start pt-1 text-[var(--color-secondary-text)]"
-            >
-              Świadczymy szeroki zakres usług ziemnych i transportowych,
-              dostosowanych do potrzeb każdej inwestycji.
-            </Typography>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-0">

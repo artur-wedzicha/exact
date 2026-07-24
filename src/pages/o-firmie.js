@@ -7,12 +7,13 @@ import Seo from '../components/seo';
 import EquipmentSection from '@/components/sections/equipment/section-equipment';
 import AboutServicesOverview from '@/components/about-services-overview';
 import Container from '@/components/container/container';
-import Breadcrumbs from '@/components/breadcrumbs';
 import PageHeader from '@/components/pageheader';
 import aboutPageImage from '@/images/onas.jpg';
 import ContactSection from '@/components/contact-section';
 import StatsCards from '@/components/stats-cards';
 import { ShieldCheck, Truck, Users, HardHat } from 'lucide-react';
+import RevealSection from '@/components/reveal-section';
+import { StaticImage } from 'gatsby-plugin-image';
 
 const aboutStats = [
   {
@@ -56,35 +57,50 @@ export default function AboutUsPage() {
       />
 
       <Container>
-        <div className="mt-24 pb-10">
-          <Breadcrumbs
-            items={[
-              { label: 'Strona główna', to: '/' },
-              { label: 'O firmie' },
-            ]}
+        <div className="mt-24 pb-10" />
+
+        <RevealSection delay={80} threshold={0.05}>
+          <PageHeader
+            title="O firmie"
+            description="Poznaj Exact, nasze doświadczenie, zaplecze sprzętowe i zakres usług ziemnych oraz transportowych."
+            transparent
           />
-        </div>
+        </RevealSection>
 
-        <PageHeader
-          title="O firmie"
-          description="Poznaj Exact, nasze doświadczenie, zaplecze sprzętowe i zakres usług ziemnych oraz transportowych."
-          transparent
-        />
+        <RevealSection delay={180}>
+          <section className="mb-32 mt-12">
+            <StatsCards
+              items={aboutStats}
+              cardBackgroundClassName="bg-[var(--color-white)]"
+            />
+          </section>
+        </RevealSection>
 
-        <section className="mb-32 mt-12">
-          <StatsCards
-            items={aboutStats}
-            cardBackgroundClassName="bg-[var(--color-white)]"
+        <RevealSection delay={240}>
+          <AboutServicesOverview
+            image={(
+              <StaticImage
+                src="../images/a.png"
+                alt="Exact podczas realizacji prac ziemnych"
+                className="h-full w-full"
+                imgClassName="h-full w-full object-cover"
+                placeholder="none"
+                loading="eager"
+                formats={['auto', 'webp']}
+              />
+            )}
           />
-        </section>
+        </RevealSection>
 
-        <AboutServicesOverview />
+        <RevealSection delay={280}>
+          <ContactSection />
+        </RevealSection>
 
-        <ContactSection />
-
-        <section className={'mb-32'}>
-          <EquipmentSection />
-        </section>
+        <RevealSection delay={320}>
+          <section className={'mb-32'}>
+            <EquipmentSection />
+          </section>
+        </RevealSection>
       </Container>
     </Layout>
   );
