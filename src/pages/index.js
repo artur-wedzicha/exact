@@ -23,7 +23,7 @@ export default function HomePage() {
                 description="Witaj na mojej super stronie Gatsby!"
             />
             <Container>
-                <RevealSection delay={120} threshold={0.05}>
+                <RevealSection delay={120} threshold={0.05} className="px-4 md:px-0">
                     <Slider/>
                 </RevealSection>
                 <RevealSection delay={320}>
@@ -35,7 +35,7 @@ export default function HomePage() {
                 <ContactBanner/>
             </RevealSection>
             <RevealSection delay={80}>
-                <Services items={services}/>
+                <Services items={services} mobileScrollable />
             </RevealSection>
 
             <Container>

@@ -42,14 +42,6 @@ const aboutLinks = [
   { label: 'Kariera', to: routes.contact.path },
 ];
 
-const customerLinks = [
-  { label: 'FAQ' },
-  { label: 'Blog' },
-  { label: 'Polityka prywatności' },
-  { label: 'Regulamin' },
-  { label: 'Warunki współpracy' },
-];
-
 const strengths = [
   {
     icon: Construction,
@@ -179,11 +171,11 @@ const FooterLinkList = ({ title, items }) => (
 
 const MainFooter = () => {
   return (
-    <footer className="main-footer bg-[var(--color-white)]">
+    <footer className="main-footer hidden bg-[var(--color-white)] md:block">
       <Container>
         <div className="h-px bg-[var(--color-lines)]" />
-        <div className="pt-[var(--space-6)]">
-          <div className="grid gap-12 pb-[var(--space-6)] xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(320px,1fr)]">
+        <div className="p-4 pt-[var(--space-6)] md:p-0 md:pt-[var(--space-6)]">
+          <div className="grid gap-12 pb-[var(--space-6)] xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(320px,1fr)]">
             <div className="flex flex-col gap-8">
               <Link to={routes.homePage.path} className="inline-flex">
                 <img
@@ -231,7 +223,6 @@ const MainFooter = () => {
 
             <FooterLinkList title="Usługi" items={serviceLinks} />
             <FooterLinkList title="O firmie" items={aboutLinks} />
-            <FooterLinkList title="Dla klienta" items={customerLinks} />
 
             <div className="flex flex-col gap-6">
               <div>

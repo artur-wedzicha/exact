@@ -6,7 +6,7 @@ const ContactSection = ({ image = null }) => {
   return (
     <section className="mb-32 mt-24 overflow-hidden bg-[var(--color-white)]">
       <div className="grid xl:grid-cols-[minmax(0,1.9fr)_minmax(320px,1fr)]">
-        <div className="p-[var(--space-6)]">
+        <div className="px-4 py-12 md:p-[var(--space-6)]">
           <Typography
             variant="h3"
             className="mb-6 text-[var(--color-primary-text)]"

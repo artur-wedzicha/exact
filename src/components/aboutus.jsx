@@ -36,8 +36,8 @@ const AboutUs = () => {
   return (
     <section className="relative bg-white">
       <div className="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(360px,0.9fr)]">
-        <div className="grid gap-10 p-[var(--space-6)] lg:grid-cols-[minmax(320px,1fr)_1px_minmax(280px,0.95fr)] lg:gap-12">
-          <div className="border-b border-[var(--color-lines)] pb-8 lg:border-b-0 lg:pb-0">
+        <div className="grid gap-10 px-4 py-12 md:p-[var(--space-6)] lg:grid-cols-[minmax(320px,1fr)_1px_minmax(280px,0.95fr)] lg:gap-12">
+          <div className="border-b border-[var(--color-lines)] pb-0 lg:border-b-0 lg:pb-0">
             <Typography
               variant="text"
               className="mb-5 text-[var(--color-primary)] text-[14px] font-extrabold uppercase leading-none"
@@ -62,22 +62,11 @@ const AboutUs = () => {
 
             <Typography
               variant="text"
-              className="mb-8 max-w-[360px] text-[18px] leading-[1.6] text-[var(--color-secondary-text)]"
+              className="mb-0 max-w-[360px] text-[18px] leading-[1.6] text-[var(--color-secondary-text)] md:mb-8"
             >
               Stawiamy na niezawodność, bezpieczeństwo i najwyższą jakość usług.
             </Typography>
 
-            <div className="text-[var(--color-primary-text)]">
-              <div className="mb-2 text-[44px] italic leading-none text-[var(--color-primary-text)]">
-                A. Exact
-              </div>
-              <Typography
-                variant="text"
-                className="text-[14px] font-semibold uppercase tracking-[0.06em]"
-              >
-                Kierownik firmy
-              </Typography>
-            </div>
           </div>
 
           <div className="hidden bg-[var(--color-lines)] lg:block" />
@@ -121,8 +110,8 @@ const AboutUs = () => {
         </div>
       </div>
 
-      <div className="px-[var(--space-6)] pb-[var(--space-6)] lg:absolute lg:bottom-0 lg:right-[15%] lg:w-[400px] lg:px-0 lg:pb-0">
-        <div className="flex items-center justify-between gap-6 bg-[var(--color-primary-text)] px-8 py-7 text-white lg:min-h-[136px]">
+      <div className="w-full lg:absolute lg:bottom-0 lg:right-[15%] lg:w-[400px] lg:px-0 lg:pb-0">
+        <div className="flex w-full items-center justify-between gap-6 bg-[var(--color-primary-text)] px-8 py-7 text-white lg:min-h-[136px]">
           <Typography
             variant="text"
             className="max-w-[240px] text-[18px] leading-[1.55] text-white"

@@ -42,7 +42,7 @@ const AboutServicesOverview = ({ image = null }) => {
   return (
     <section className="mb-32 bg-[var(--color-white)]">
       <div className="grid overflow-hidden xl:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.78fr)]">
-        <div className="p-[var(--space-6)]">
+        <div className="px-4 py-12 md:p-[var(--space-6)]">
           <div className="mb-10 grid gap-6 border-b border-[var(--color-lines)] pb-10 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-12">
             <div>
               <Typography

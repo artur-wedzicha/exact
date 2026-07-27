@@ -33,13 +33,13 @@ const MainHeader = ({isHomePage}) => {
         </Link>
 
         <div className="ml-auto flex items-center gap-4 lg:hidden">
-          <Link
-            to={routes.contact.path}
+          <a
+            href="tel:+48537202251"
             className="flex size-12 items-center justify-center rounded-[var(--button-border-radius)] bg-[var(--color-primary)] text-[var(--color-primary-text)]"
             aria-label="Zadzwoń do nas"
           >
             <PhoneCall size={20} strokeWidth={2} />
-          </Link>
+          </a>
         </div>
 
         <div className="hidden lg:flex lg:flex-1">

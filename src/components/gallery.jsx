@@ -55,9 +55,9 @@ const Gallery = () => {
   }, {});
 
   return (
-    <section className="overflow-hidden bg-[var(--color-primary-text)] p-[var(--space-6)]">
+    <section className="overflow-hidden bg-[var(--color-primary-text)] px-4 py-12 md:p-[var(--space-6)]">
       <Container>
-        <div className="grid gap-8 xl:grid-cols-4 xl:items-start">
+        <div className="flex flex-col gap-8 xl:grid xl:grid-cols-4 xl:items-start">
           <div className="flex h-full flex-col justify-between border-b border-white/10 pb-8 xl:min-h-[292px] xl:border-b-0 xl:pb-0">
             <div>
               <Typography
@@ -75,7 +75,7 @@ const Gallery = () => {
               </Typography>
             </div>
 
-            <div className="mt-8 pt-6">
+            <div className="mt-8 pt-0 md:pt-6">
               <Link
                 to={routes.realizations.path}
                 className="button button--outlined min-h-[64px] gap-6 px-6 text-[15px] text-white"
@@ -90,50 +90,52 @@ const Gallery = () => {
             </div>
           </div>
 
-          {galleryItems.map(({ key, title, location, year }) => (
-            <Link
-              key={key}
-              to={routes.realizations.path}
-              className="group flex flex-col"
-            >
-              <div className="relative mb-4 overflow-hidden border border-white/10">
-                {imageMap[key] ? (
-                  <GatsbyImage
-                    image={imageMap[key]}
-                    alt={title}
-                    className="h-[226px] w-full"
-                    imgClassName="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                ) : null}
-                <div className="absolute bottom-3 left-3 flex items-center gap-2 text-[var(--color-primary)]">
-                  <ImageIcon size={18} strokeWidth={2} />
-                  <span className="h-px w-6 bg-[var(--color-primary)]" />
-                </div>
-              </div>
-
-              <Typography
-                variant="text"
-                className="mb-1 text-[18px] font-extrabold uppercase leading-[1.25] text-white"
+          <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0 xl:contents">
+            {galleryItems.map(({ key, title, location, year }) => (
+              <Link
+                key={key}
+                to={routes.realizations.path}
+                className="group flex min-w-[66vw] flex-col md:min-w-0"
               >
-                {title}
-              </Typography>
+                <div className="relative mb-4 overflow-hidden border border-white/10">
+                  {imageMap[key] ? (
+                    <GatsbyImage
+                      image={imageMap[key]}
+                      alt={title}
+                      className="h-[226px] w-full"
+                      imgClassName="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : null}
+                  <div className="absolute bottom-3 left-3 flex items-center gap-2 text-[var(--color-primary)]">
+                    <ImageIcon size={18} strokeWidth={2} />
+                    <span className="h-px w-6 bg-[var(--color-primary)]" />
+                  </div>
+                </div>
 
-              <div className="flex items-center justify-between gap-4 text-[16px] text-[var(--color-secondary-text)]">
                 <Typography
                   variant="text"
-                  className="text-[16px] text-[var(--color-secondary-text)]"
+                  className="mb-1 text-[18px] font-extrabold uppercase leading-[1.25] text-white"
                 >
-                  {location}
+                  {title}
                 </Typography>
-                <Typography
-                  variant="text"
-                  className="text-[16px] text-[var(--color-secondary-text)]"
-                >
-                  {year}
-                </Typography>
-              </div>
-            </Link>
-          ))}
+
+                <div className="flex items-center justify-between gap-4 text-[16px] text-[var(--color-secondary-text)]">
+                  <Typography
+                    variant="text"
+                    className="text-[16px] text-[var(--color-secondary-text)]"
+                  >
+                    {location}
+                  </Typography>
+                  <Typography
+                    variant="text"
+                    className="text-[16px] text-[var(--color-secondary-text)]"
+                  >
+                    {year}
+                  </Typography>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </Container>
     </section>

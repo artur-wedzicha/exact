@@ -8,7 +8,7 @@ import './button/button.css';
 
 const ContactBanner = () => {
   return (
-    <section className="bg-[var(--color-primary)] border-b-[6px] border-[var(--color-primary-text)]">
+    <section className="border-b-[6px] border-[var(--color-primary-text)] bg-[var(--color-primary)] px-4 md:px-0">
       <Container>
         <div className="flex flex-col gap-8 py-[var(--space-5)] lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-6 lg:items-center">

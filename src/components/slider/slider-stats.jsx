@@ -35,7 +35,7 @@ const StatValue = ({ value }) => {
 
 const SliderStats = () => {
   return (
-    <div className="absolute bottom-0 right-0 h-32 w-auto rounded-[var(--border-radius)] rounded-bl-none rounded-br-none bg-white/90 backdrop-blur-sm xl:h-32">
+    <div className="absolute bottom-0 right-0 hidden h-32 w-auto rounded-[var(--border-radius)] rounded-bl-none rounded-br-none bg-white/90 backdrop-blur-sm md:block xl:h-32">
       <div className="flex flex-col xl:h-full xl:flex-row">
         {stats.map(({ icon: Icon, value, label }, index) => (
           <Fragment key={label}>

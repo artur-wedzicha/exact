@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import {
   ArrowRight,
+  Check,
   ChevronDown,
   HardHat,
   Mail,
@@ -30,8 +31,9 @@ const ContactForm = ({ variant = 'default', showResponseInfo = true }) => {
 
   const isRealizationsVariant = variant === 'realizations';
   const isContactVariant = variant === 'contact';
+  const isContactPageVariant = variant === 'contact-page';
 
-  if (isRealizationsVariant || isContactVariant) {
+  if (isRealizationsVariant || isContactVariant || isContactPageVariant) {
     const fieldClassName =
       'h-14 w-full appearance-none rounded-[var(--button-border-radius)] [border:1px_solid_var(--color-lines)] bg-[var(--color-white)] pl-14 pr-4 text-[16px] text-[var(--color-primary-text)] shadow-none [box-shadow:none] placeholder:text-[var(--color-muted-text)] focus:[border:1px_solid_var(--color-primary)] focus:outline-none focus:ring-0 focus:[box-shadow:none] md:h-16';
 
@@ -201,6 +203,26 @@ const ContactForm = ({ variant = 'default', showResponseInfo = true }) => {
             )}
           </div>
 
+          {isContactPageVariant && (
+            <div className="mt-5 flex items-start gap-3">
+              <span className="mt-[2px] flex size-4 shrink-0 items-center justify-center border border-[var(--color-lines)] text-[var(--color-primary)]">
+                <Check size={12} strokeWidth={2.5} />
+              </span>
+              <Typography
+                variant="text"
+                className="text-[12px] leading-[1.6] text-[var(--color-muted-text)]"
+              >
+                Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{' '}
+                <a
+                  href="#"
+                  className="text-[var(--color-primary)] underline underline-offset-2"
+                >
+                  Polityką prywatności.
+                </a>
+              </Typography>
+            </div>
+          )}
+
           <div className="mt-4 flex flex-col gap-5 md:mt-6 md:flex-row md:items-center md:justify-between">
             <Button type="submit" className="min-w-0 gap-5 px-7 md:min-w-[256px] md:justify-between">
               <span>Wyślij zapytanie</span>
@@ -221,6 +243,20 @@ const ContactForm = ({ variant = 'default', showResponseInfo = true }) => {
               </div>
             )}
           </div>
+
+          {isContactPageVariant && (
+            <div className="mt-5 flex items-center gap-3 text-[var(--color-muted-text)]">
+              <div className="flex size-5 items-center justify-center text-[var(--color-muted-text)]">
+                <ShieldCheck size={16} strokeWidth={2} />
+              </div>
+              <Typography
+                variant="text"
+                className="text-[12px] leading-[1.6] text-[var(--color-muted-text)]"
+              >
+                Twoje dane są bezpieczne. Nie udostępniamy ich osobom trzecim.
+              </Typography>
+            </div>
+          )}
         </form>
       </div>
     );

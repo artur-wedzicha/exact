@@ -35,12 +35,16 @@ const iconByServiceKey = {
     'kostka-brukowa': BrickWall,
 };
 
-const Services = ({items = []}) => {
+const Services = ({items = [], mobileScrollable = false}) => {
+    const gridClassName = mobileScrollable
+        ? 'grid auto-cols-[75vw] grid-flow-col gap-4 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:overflow-visible md:pb-0 md:grid-cols-2 xl:grid-cols-4'
+        : 'grid gap-4 md:grid-cols-2 xl:grid-cols-4';
+
     return (
-        <section className="relative overflow-hidden bg-[var(--color-primary-text)] p-[var(--space-6)]">
+        <section className="relative overflow-hidden bg-[var(--color-primary-text)] px-4 py-12 md:p-[var(--space-6)]">
             <Container>
                 <div
-                    className="mb-10 flex flex-col gap-8 border-b border-white/10 pb-10 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-12">
+                    className="mb-10 flex flex-col gap-8 border-b border-white/10 pb-0 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-12">
                     <div className="max-w-[760px]">
                         <Typography
                             variant="text"
@@ -69,7 +73,7 @@ const Services = ({items = []}) => {
                     </div>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <div className={gridClassName}>
                     {items.map((service) => {
                         const Icon = iconByServiceKey[service.src] || HardHat;
 
@@ -79,13 +83,13 @@ const Services = ({items = []}) => {
                                 to={service.link}
                                 className="group rounded-[var(--border-radius)] border border-white/10 bg-[rgba(255,255,255,0.03)] p-6 text-white transition-colors duration-200 hover:border-white/20 hover:bg-[rgba(255,255,255,0.05)]"
                             >
-                                <div className="grid min-h-[156px] gap-x-6 gap-y-5 grid-cols-[76px_minmax(0,1fr)]">
+                                <div className="flex min-h-[156px] flex-col gap-5 md:grid md:grid-cols-[76px_minmax(0,1fr)] md:gap-x-6 md:gap-y-5">
                                     <div className="flex flex-col items-start pt-1">
                                         <div className="mb-auto text-[var(--color-primary)]">
                                             <Icon size={40} strokeWidth={1.8}/>
                                         </div>
 
-                                        <span className="mt-7 h-px w-7 bg-[var(--color-primary)]"/>
+                                        <span className="mt-5 h-px w-7 bg-[var(--color-primary)] md:mt-7"/>
                                     </div>
 
                                     <div className="flex flex-col">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-const MIN_PARALLAX_WIDTH = 1280;
+const MIN_PARALLAX_WIDTH = 1440;
 
 const useHomepageBackgroundParallax = (
   enabled

@@ -6,7 +6,7 @@ import { routes } from '@/router/router';
 const DEFAULT_ITEMS = [
   {
     id: 'home',
-    label: 'Strona glowna',
+    label: 'Główna',
     to: routes.homePage.path,
     icon: Home,
   },

@@ -14,6 +14,8 @@ import MainFooter from '../main-footer/main-footer';
 import { useLocation } from '@reach/router';
 import bgImageBack from '../../images/bg_1.png';
 import bgImageFront from '../../images/bg_2.png';
+import bgImageMobile from '../../images/bg_mobile.png';
+import bgImageMobileSmall from '../../images/bg_mobile_small.png';
 import useHomepageIntro from '@/hooks/useHomepageIntro';
 import useHomepageBackgroundParallax from '@/hooks/useHomepageBackgroundParallax';
 
@@ -50,6 +52,20 @@ const Layout = ({ children, mainStyle }) => {
     <div className={`layout ${isHomePage ? 'layout--homepage' : ''}`}>
       {isHomePage && (
         <>
+          <div
+            className="layout__home-background layout__home-background--mobile-small"
+            style={{
+              backgroundImage: `url(${bgImageMobileSmall})`,
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="layout__home-background layout__home-background--mobile"
+            style={{
+              backgroundImage: `url(${bgImageMobile})`,
+            }}
+            aria-hidden="true"
+          />
           <div
             className="layout__home-background layout__home-background--back"
             style={{
@@ -95,7 +111,7 @@ const Layout = ({ children, mainStyle }) => {
       <main
         className={`layout__main ${
           isHomePage ? 'layout__main--homepage' : ''
-        } ${isContentReady ? 'layout__main--intro-ready' : ''} pb-28 lg:pb-0 ${
+        } ${isContentReady ? 'layout__main--intro-ready' : ''} pb-0 ${
           !isHomePage ? 'pt-24' : ''
         }`}
         style={computedMainStyle}

@@ -20,7 +20,7 @@
 }
 
 .layout__home-background {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -34,11 +34,45 @@
   pointer-events: none;
 }
 
+.layout__home-background--mobile {
+  display: block;
+  background-position: center -200px;
+  min-height: 100vh;
+  background-size: cover;
+  transform: none !important;
+  transition: none;
+}
+
+.layout__home-background--mobile-small {
+  display: block;
+  background-position: center top;
+  min-height: 100vh;
+  background-size: contain;
+  transform: none !important;
+  transition: none;
+}
+
+.layout__home-background--mobile {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .layout__home-background--mobile-small {
+    display: none;
+  }
+
+  .layout__home-background--mobile {
+    display: block;
+  }
+}
+
 .layout__home-background--back {
+  display: none;
   z-index: 0;
 }
 
 .layout__home-background--front {
+  display: none;
   z-index: 1;
 }
 
@@ -105,6 +139,19 @@
 .layout.layout--homepage main {
   background-position: center top;
   background-repeat: no-repeat;
+}
+
+@media (min-width: 1440px) {
+  .layout__home-background--mobile-small,
+  .layout__home-background--mobile {
+    display: none;
+  }
+
+  .layout__home-background--back,
+  .layout__home-background--front {
+    display: block;
+    position: absolute;
+  }
 }
 
 @keyframes homepageIntroLoaderEnter {
