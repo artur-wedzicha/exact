@@ -26,8 +26,8 @@ const GalleryGrid = ({ directory = null }) => {
   const data = useStaticQuery(graphql`
     query {
       allFile(
-        filter: { relativeDirectory: { regex: "/icons\\/gallery\\/[1-4]$/" } }
-        sort: [{ relativeDirectory: ASC }, { name: ASC }]
+        filter: { relativeDirectory: { eq: "realizations" } }
+        sort: [{ name: ASC }]
       ) {
         nodes {
           name
@@ -35,7 +35,7 @@ const GalleryGrid = ({ directory = null }) => {
           childImageSharp {
             gatsbyImageData(
               layout: CONSTRAINED
-              formats: [AUTO, WEBP, AVIF]
+              formats: [AUTO, WEBP]
               placeholder: NONE
             )
           }

@@ -4,6 +4,7 @@
   left: 0;
   width: 100%;
   z-index: 100;
+  padding: 20px 0;
 }
 
 .main-header .container {
@@ -11,14 +12,15 @@
   justify-content: flex-start;
   align-items: center;
   position: relative;
+  padding: 0 16px;
 }
 
 .main-header .logo {
-  width: 240px;
+  width: 164px;
 }
 
 .main-header.sticky {
-  padding: 0;
+  padding: 8px 0;
   background: var(--color-white);
 }
 
@@ -27,9 +29,20 @@
 }
 
 .main-header.sticky .logo {
-  width: 240px;
   bottom: 0;
   top: 0;
   left: 16px;
   margin: auto;
+
+}
+
+@media (min-width: 1024px) {
+  .main-header .logo,
+  .main-header.sticky .logo {
+    width: 220px;
+  }
+
+  .main-header.sticky {
+    padding: 0;
+  }
 }

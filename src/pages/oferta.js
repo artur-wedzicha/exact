@@ -5,6 +5,8 @@ import './index.css';
 import Layout from '../components/layout/layout';
 import Seo from '../components/seo';
 import Typography from '../components/Typography/typography';
+import Services from '@/components/services/services';
+import { services } from '@/constants/services';
 
 export default function OfferPage() {
   return (
@@ -27,6 +29,8 @@ export default function OfferPage() {
           </Typography>
         </header>
       </section>
+
+      <Services items={services} />
     </Layout>
   );
 }

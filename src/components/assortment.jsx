@@ -34,7 +34,7 @@ const assortmentItems = [
 
 const Assortment = () => {
   return (
-    <section className="assortment-section">
+    <section className="assortment-section bg-[var(--color-white)]">
       <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)_minmax(320px,0.8fr)]">
         <div className="min-h-[320px] lg:min-h-full">
           <StaticImage
@@ -48,7 +48,7 @@ const Assortment = () => {
           />
         </div>
 
-        <div className="flex flex-col justify-between border-t border-[var(--color-lines)] p-[var(--space-6)] lg:border-l lg:border-t-0">
+        <div className="flex flex-col justify-between border-t border-[var(--color-lines)] px-4 py-12 md:p-[var(--space-6)] lg:border-l lg:border-t-0">
           <div>
             <Typography
               variant="text"
@@ -77,14 +77,14 @@ const Assortment = () => {
 
           <Link
             to={routes.offer.path}
-            className="mt-10 inline-flex items-center gap-4 text-[16px] font-extrabold uppercase text-[var(--color-primary-text)]"
+            className="button mt-10 inline-flex items-center justify-center gap-4 text-[var(--color-primary-text)]"
           >
             <span>Zobacz nasz sprzęt</span>
             <ArrowRight size={20} strokeWidth={2.2} />
           </Link>
         </div>
 
-        <div className="flex flex-col justify-between border-t border-[var(--color-lines)] p-[var(--space-6)] lg:border-l lg:border-t-0">
+        <div className="flex flex-col justify-between border-t border-[var(--color-lines)] px-4 py-12 md:p-[var(--space-6)] lg:border-l lg:border-t-0">
           <div className="space-y-8">
             {assortmentItems.map(({ image, icon: Icon, title, description }) => (
               <div
@@ -158,7 +158,7 @@ const Assortment = () => {
 
           <Link
             to={routes.offer.path}
-            className="mt-10 inline-flex items-center gap-4 text-[16px] font-extrabold uppercase text-[var(--color-primary-text)]"
+            className="button mt-10 inline-flex items-center justify-center gap-4 text-[var(--color-primary-text)]"
           >
             <span>Pełna lista sprzętu</span>
             <ArrowRight size={20} strokeWidth={2.2} />

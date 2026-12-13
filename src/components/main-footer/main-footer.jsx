@@ -42,14 +42,6 @@ const aboutLinks = [
   { label: 'Kariera', to: routes.contact.path },
 ];
 
-const customerLinks = [
-  { label: 'FAQ' },
-  { label: 'Blog' },
-  { label: 'Polityka prywatności' },
-  { label: 'Regulamin' },
-  { label: 'Warunki współpracy' },
-];
-
 const strengths = [
   {
     icon: Construction,
@@ -179,11 +171,11 @@ const FooterLinkList = ({ title, items }) => (
 
 const MainFooter = () => {
   return (
-    <footer className="main-footer bg-[var(--color-white)]">
+    <footer className="main-footer hidden bg-[var(--color-white)] md:block">
       <Container>
         <div className="h-px bg-[var(--color-lines)]" />
-        <div className="pt-[var(--space-6)]">
-          <div className="grid gap-12 pb-[var(--space-6)] xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(320px,1fr)]">
+        <div className="p-4 pt-[var(--space-6)] md:p-0 md:pt-[var(--space-6)]">
+          <div className="grid gap-12 pb-[var(--space-6)] xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(320px,1fr)]">
             <div className="flex flex-col gap-8">
               <Link to={routes.homePage.path} className="inline-flex">
                 <img
@@ -231,7 +223,6 @@ const MainFooter = () => {
 
             <FooterLinkList title="Usługi" items={serviceLinks} />
             <FooterLinkList title="O firmie" items={aboutLinks} />
-            <FooterLinkList title="Dla klienta" items={customerLinks} />
 
             <div className="flex flex-col gap-6">
               <div>
@@ -282,42 +273,14 @@ const MainFooter = () => {
       <div className="mt-[var(--space-6)] overflow-hidden bg-[var(--color-primary)]">
         <Container>
           <div className="relative py-[var(--space-5)]">
-            <div className="absolute bottom-0 left-0 hidden opacity-15 lg:block">
-              <StaticImage
-                src="../../images/excavator.png"
-                alt=""
-                aria-hidden="true"
-                className="w-[240px]"
-                imgClassName="object-contain"
-                placeholder="none"
-                loading="eager"
-                formats={['auto', 'webp']}
-              />
-            </div>
-
             <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div className="lg:pl-[180px]">
                 <Typography
                   variant="text"
                   className="text-[18px] leading-[1.6] text-[var(--color-primary-text)]"
                 >
-                  © 2024 <strong>EXACT.</strong> Wszelkie prawa zastrzeżone.
+                  © 2024 <strong>EXACT-KOP.</strong> Wszelkie prawa zastrzeżone.
                 </Typography>
-              </div>
 
-              <div className="flex items-center gap-4 text-[var(--color-primary-text)]">
-                <Typography
-                  variant="text"
-                  className="text-[18px] leading-none text-[var(--color-primary-text)]"
-                >
-                  Realizacja:
-                </Typography>
-                <img
-                  src={darkLogo}
-                  alt="Exact"
-                  className="h-auto w-[112px]"
-                />
-              </div>
             </div>
 
             <div className="relative z-10 mt-6 border-t border-[var(--color-footer-divider)]" />

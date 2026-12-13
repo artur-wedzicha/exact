@@ -8,7 +8,7 @@ import { Link } from 'gatsby';
 const Slider = () => {
   return (
     <div
-      className="relative z-[1] flex min-h-[930px] w-full items-center py-[72px] md:py-24">
+        className="relative z-[1] flex min-h-[100vh] w-full items-center py-[72px] md:min-h-[930px] md:py-24">
         <div className="flex w-full flex-col gap-10 md:gap-14">
           <div className="max-w-[760px]">
           <Typography

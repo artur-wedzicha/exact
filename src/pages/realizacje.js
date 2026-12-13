@@ -6,12 +6,10 @@ import Layout from '../components/layout/layout';
 import Seo from '../components/seo';
 import GalleryGrid from '@/components/gallery-grid/gallery-grid';
 import PageHeader from '@/components/pageheader';
-import Breadcrumbs from '@/components/breadcrumbs';
 import Container from '@/components/container/container';
 import RealizationsStats from '@/components/realizations-stats';
 import RealizationsContact from '@/components/realizations-contact';
 import realizationsPageImage from '@/images/realizations_page.jpg';
-import contactImage from '@/images/contact.png';
 
 export default function OfferPage() {
   return (
@@ -28,14 +26,7 @@ export default function OfferPage() {
       />
 
       <Container>
-        <div className="mt-24 pb-10">
-          <Breadcrumbs
-            items={[
-              { label: 'Strona główna', to: '/' },
-              { label: 'Realizacje' },
-            ]}
-          />
-        </div>
+        <div className="mt-24 pb-10" />
 
         <PageHeader
           title="Realizacje"
@@ -51,10 +42,7 @@ export default function OfferPage() {
           <GalleryGrid />
         </section>
 
-        <RealizationsContact
-          imageSrc={contactImage}
-          imageAlt="Koparka Exact podczas prac ziemnych"
-        />
+        <RealizationsContact />
       </Container>
     </Layout>
   );

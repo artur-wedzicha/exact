@@ -27,7 +27,7 @@ const PageHeader = ({
       }`}
       style={sectionStyle}
     >
-      <div className="min-h-[340px] p-[var(--space-6)] lg:min-h-[420px] lg:w-[55%] lg:pr-0">
+      <div className="min-h-[340px] px-[var(--space-6)] py-[var(--space-6)] pl-0 lg:min-h-[420px] lg:w-[55%] lg:pr-0">
         <div className="flex h-full flex-col justify-center">
           <Typography
             variant="h1"

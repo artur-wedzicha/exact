@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { ShieldCheck, Truck, Users, HardHat } from 'lucide-react';
 import Typography from './Typography/typography';
+import StatsCards from './stats-cards';
 
 const stats = [
   {
@@ -29,43 +30,11 @@ const stats = [
   },
 ];
 
-const getCardClassName = (index) => {
-  const classes = ['py-[var(--space-5)]'];
-
-  if (index < stats.length - 1) {
-    classes.push('border-b', 'border-[var(--color-lines)]');
-  }
-
-  if (index === 0 || index === 2) {
-    classes.push('sm:border-r');
-  }
-
-  if (index === 0 || index === 1) {
-    classes.push('sm:border-b');
-  } else {
-    classes.push('sm:border-b-0');
-  }
-
-  if (index === 1 || index === 3) {
-    classes.push('sm:border-r-0');
-  }
-
-  if (index < stats.length - 1) {
-    classes.push('xl:border-r');
-  } else {
-    classes.push('xl:border-r-0');
-  }
-
-  classes.push('xl:border-b-0');
-
-  return classes.join(' ');
-};
-
 const RealizationsStats = () => {
   return (
-    <section className="overflow-hidden rounded-[var(--border-radius)] bg-[var(--color-white)] shadow-[var(--box-shadow)]">
-      <div className="grid lg:grid-cols-[minmax(280px,0.95fr)_minmax(0,3fr)]">
-        <div className="border-b border-[var(--color-lines)] py-[var(--space-5)] lg:border-b-0 lg:border-r lg:pr-[var(--space-5)]">
+    <section className="bg-[var(--color-white)] shadow-[var(--box-shadow)]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(280px,0.95fr)_minmax(0,3fr)]">
+        <div className="py-[var(--space-5)]">
           <Typography
             variant="text"
             className="mb-4 text-[12px] font-extrabold uppercase leading-none text-[var(--color-primary)]"
@@ -89,49 +58,9 @@ const RealizationsStats = () => {
             terminowość i nowoczesny sprzęt.
           </Typography>
 
-          <div className="mt-8">
-            <div className="mb-2 text-[34px] italic leading-none text-[var(--color-primary-text)]">
-              A. Exact
-            </div>
-            <Typography
-              variant="text"
-              className="text-[12px] font-semibold uppercase leading-none text-[var(--color-muted-text)]"
-            >
-              Kierownik firmy
-            </Typography>
-          </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map(({ icon: Icon, value, label, description }, index) => (
-            <div key={label} className={getCardClassName(index)}>
-              <div className="mb-8 flex h-10 items-center text-[var(--color-primary)]">
-                <Icon size={28} strokeWidth={1.75} />
-              </div>
-
-              <Typography
-                variant="h4"
-                className="mb-2 text-[34px] font-extrabold leading-none text-[var(--color-primary-text)]"
-              >
-                {value}
-              </Typography>
-
-              <Typography
-                variant="text"
-                className="mb-4 text-[12px] font-extrabold uppercase leading-[1.3] text-[var(--color-primary-text)]"
-              >
-                {label}
-              </Typography>
-
-              <Typography
-                variant="text"
-                className="max-w-[210px] text-[14px] leading-[1.65] text-[var(--color-muted-text)]"
-              >
-                {description}
-              </Typography>
-            </div>
-          ))}
-        </div>
+        <StatsCards items={stats} />
       </div>
     </section>
   );
